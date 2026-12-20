@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8e4dc">
+  <meta name="description" content="Fadenhaus — ausgewählte Kleidung, sorgfältige Materialien und eine ruhige Garderobe für jeden Tag.">
+  <title>Fadenhaus — Kleidung mit Haltung</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase wird für die echte Registrierung im script.js verwendet. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+  <div class="announcement-bar">
+    <p>Eine ruhige Garderobe beginnt mit guten Entscheidungen.</p>
+    <a href="#kollektion">Die neue Auswahl entdecken <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+        aria-label="Menü öffnen"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <a class="brand" href="#start" aria-label="Fadenhaus Startseite">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fadenhaus</span>
+      </a>
+
+      <nav class="main-navigation" id="main-navigation" aria-label="Hauptnavigation">
+        <a href="#kollektion">Kollektion</a>
+        <a href="#atelier">Das Atelier</a>
+        <a href="#materialien">Materialien</a>
+        <a href="#service">Service</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-button"
+          id="search-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="search-panel"
+          aria-label="Suche öffnen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </button>
+
+        <button
+          class="account-button"
+          id="account-open"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="account-dialog"
+        >
+          <span class="account-icon" aria-hidden="true">♙</span>
+          <span id="account-label">Mein Konto</span>
+        </button>
+
+        <button
+          class="icon-button cart-button"
+          id="cart-open"
+          type="button"
+          aria-label="Warenkorb öffnen"
+          aria-controls="cart-panel"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+            <circle cx="9.5" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-panel" id="search-panel">
+      <form class="search-form" id="search-form" role="search">
+        <label for="search-input">Was suchst du?</label>
+        <div class="search-field">
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="Zum Beispiel: Hemd, Mantel, Leinen"
+            autocomplete="off"
+          >
+          <button type="submit">Suchen</button>
+        </div>
+        <p class="form-feedback" id="search-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section" id="start" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Kleidung · Material · Alltag</p>
+        <h1 id="hero-title">
+          Weniger, aber
+          <em>besser gewählt.</em>
+        </h1>
+        <p class="hero-description">
+          Fadenhaus sammelt Kleidung, die sich gut anfühlt, lange getragen
+          werden kann und dem Alltag Raum lässt.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#kollektion">
+            Kollektion entdecken
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="#atelier">Unsere Idee kennenlernen</a>
+        </div>
+        <div class="hero-note">
+          <span class="note-line"></span>
+          <p>Mit Sorgfalt ausgewählt. Für viele Wege gedacht.</p>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Editorialbild der Fadenhaus Kollektion">
+        <div class="hero-image-frame">
+          <img
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1500&q=85"
+            alt="Person in einer schlichten, hellen Herbstgarderobe"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="hero-caption">
+          <span>Kollektion 01</span>
+          <span>Formen für jeden Tag</span>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">
+          <span>GUT</span>
+          <span>GETRAGEN</span>
+          <span>GEDACHT</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#kollektion">
+        <span>Weiter entdecken</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="intro-strip" aria-label="Fadenhaus in drei Worten">
+      <p>Bewusst ausgewählt</p>
+      <span aria-hidden="true">✳</span>
+      <p>Angenehm zu tragen</p>
+      <span aria-hidden="true">✳</span>
+      <p>Einfach zu kombinieren</p>
+    </section>
+
+    <section class="section collection-section" id="kollektion">
+      <div class="section-heading" data-reveal="up">
+        <div>
+          <p class="eyebrow">Die Auswahl</p>
+          <h2>Stücke, die bleiben.</h2>
+        </div>
+        <p class="section-intro">
+          Eine kleine Auswahl an Kleidung und Accessoires. Klare Formen,
+          angenehme Materialien und Details, die erst beim Tragen auffallen.
+        </p>
+      </div>
+
+      <div class="collection-toolbar" data-reveal="up">
+        <div class="category-tabs" role="group" aria-label="Produkte filtern">
+          <button class="category-tab is-active" type="button" data-category="all" aria-pressed="true">Alles</button>
+          <button class="category-tab" type="button" data-category="oberteile" aria-pressed="false">Oberteile</button>
+          <button class="category-tab" type="button" data-category="hosen" aria-pressed="false">Hosen</button>
+          <button class="category-tab" type="button" data-category="accessoires" aria-pressed="false">Accessoires</button>
+        </div>
+
+        <label class="sort-control">
+          <span>Sortieren</span>
+          <select id="product-sort" aria-label="Produkte sortieren">
+            <option value="default">Empfehlung</option>
+            <option value="price-ascending">Preis aufsteigend</option>
+            <option value="price-descending">Preis absteigend</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="collection-feedback" id="collection-feedback" aria-live="polite"></p>
+
+      <div class="product-grid" id="product-grid">
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="hemd-atelier"
+          data-name="Das Atelierhemd"
+          data-category="oberteile"
+          data-price="89"
+          data-description="Ein entspannt geschnittenes Hemd aus weicher Baumwolle. Der gerade Saum lässt sich offen oder eingesteckt tragen."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=82"
+              alt="Helles Baumwollhemd mit klassischem Kragen"
+              loading="lazy"
+            >
+            <span class="product-label">Neu in der Auswahl</span>
+            <button
+              class="product-view"
+              type="button"
+              data-open-product
+              aria-label="Details zum Atelierhemd ansehen"
+            >Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Oberteile · Baumwolle</p>
+              <h3 class="product-title">Das Atelierhemd</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">89 €</p>
+              <button class="add-to-cart" type="button" data-add="hemd-atelier" aria-label="Das Atelierhemd in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Weich, unkompliziert und vielseitig.</p>
+          </div>
+        </article>
+
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="hose-linie"
+          data-name="Die Linienhose"
+          data-category="hosen"
+          data-price="119"
+          data-description="Eine Hose mit ruhiger Silhouette, bequemem Bund und geradem Bein. Für den Arbeitstag und den Weg danach."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1506629905607-d9a8e7c1a90d?auto=format&fit=crop&w=900&q=82"
+              alt="Locker geschnittene Hose in einem warmen Naturton"
+              loading="lazy"
+            >
+            <span class="product-label">Liebling der Saison</span>
+            <button class="product-view" type="button" data-open-product aria-label="Details zur Linienhose ansehen">Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Hosen · Leinenmix</p>
+              <h3 class="product-title">Die Linienhose</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">119 €</p>
+              <button class="add-to-cart" type="button" data-add="hose-linie" aria-label="Die Linienhose in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Gerade Form mit viel Bewegungsfreiheit.</p>
+          </div>
+        </article>
+
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="strick-pause"
+          data-name="Der Pausenpullover"
+          data-category="oberteile"
+          data-price="135"
+          data-description="Ein Pullover mit weicher Struktur und lockerer Passform. Die dezente Farbe macht ihn einfach kombinierbar."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=82"
+              alt="Strickpullover in neutraler Farbe"
+              loading="lazy"
+            >
+            <button class="product-view" type="button" data-open-product aria-label="Details zum Pausenpullover ansehen">Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Oberteile · Strick</p>
+              <h3 class="product-title">Der Pausenpullover</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">135 €</p>
+              <button class="add-to-cart" type="button" data-add="strick-pause" aria-label="Den Pausenpullover in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Eine weiche Lage für kühlere Stunden.</p>
+          </div>
+        </article>
+
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="tasche-weg"
+          data-name="Die Alltagstasche"
+          data-category="accessoires"
+          data-price="74"
+          data-description="Eine leichte Tasche mit Platz für die Dinge, die jeden Tag mitkommen. Schlichtes Design, praktische Innenaufteilung."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=82"
+              alt="Schlichte Tasche aus robustem Stoff"
+              loading="lazy"
+            >
+            <span class="product-label">Vielseitig</span>
+            <button class="product-view" type="button" data-open-product aria-label="Details zur Alltagstasche ansehen">Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Accessoires · Alltag</p>
+              <h3 class="product-title">Die Alltagstasche</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">74 €</p>
+              <button class="add-to-cart" type="button" data-add="tasche-weg" aria-label="Die Alltagstasche in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Für Einkäufe, Bücher und unterwegs.</p>
+          </div>
+        </article>
+
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="jacke-ruhe"
+          data-name="Die Übergangsjacke"
+          data-category="oberteile"
+          data-price="189"
+          data-description="Eine leichte Jacke für wechselhafte Tage. Klare Linien, große Taschen und genug Raum für eine weitere Schicht."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=900&q=82"
+              alt="Leichte Jacke mit zurückhaltender Silhouette"
+              loading="lazy"
+            >
+            <button class="product-view" type="button" data-open-product aria-label="Details zur Übergangsjacke ansehen">Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Oberteile · Übergang</p>
+              <h3 class="product-title">Die Übergangsjacke</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">189 €</p>
+              <button class="add-to-cart" type="button" data-add="jacke-ruhe" aria-label="Die Übergangsjacke in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Eine leichte Schicht für dazwischen.</p>
+          </div>
+        </article>
+
+        <article
+          class="product-card"
+          data-reveal="up"
+          data-product-id="schal-textur"
+          data-name="Der Struktur-Schal"
+          data-category="accessoires"
+          data-price="58"
+          data-description="Ein weich gewebter Schal mit dezenter Textur. Groß genug zum Umlegen und leicht genug für den täglichen Gebrauch."
+        >
+          <div class="product-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=900&q=82"
+              alt="Weicher Schal in einer natürlichen Farbpalette"
+              loading="lazy"
+            >
+            <span class="product-label">Kleine Serie</span>
+            <button class="product-view" type="button" data-open-product aria-label="Details zum Struktur-Schal ansehen">Ansehen <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="product-copy">
+            <div>
+              <p class="product-category">Accessoires · Textur</p>
+              <h3 class="product-title">Der Struktur-Schal</h3>
+            </div>
+            <div class="product-footer">
+              <p class="product-price">58 €</p>
+              <button class="add-to-cart" type="button" data-add="schal-textur" aria-label="Den Struktur-Schal in den Warenkorb legen">+</button>
+            </div>
+            <p class="product-description">Eine weiche Ergänzung für jeden Tag.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="collection-end" data-reveal="up">
+        <p>Eine gute Garderobe muss nicht laut sein.</p>
+        <a class="text-link" href="#materialien">Mehr über unsere Auswahl erfahren <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="atelier">
+      <div class="editorial-image" data-reveal="left">
+        <img
+          src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=1400&q=85"
+          alt="Kleidung und Stoffe im Atelier"
+          loading="lazy"
+        >
+        <span class="image-caption">Ein Blick auf Material und Form</span>
+      </div>
+
+      <div class="editorial-copy" data-reveal="right">
+        <p class="eyebrow">Das Fadenhaus</p>
+        <h2>Ein guter Kleiderschrank beginnt mit einer Frage.</h2>
+        <p class="editorial-lead">
+          Was trägst du wirklich gern — und warum?
+        </p>
+        <p>
+          Diese Frage steht am Anfang unserer Auswahl. Wir suchen nach
+          Kleidungsstücken, die im Alltag funktionieren: angenehm auf der
+          Haut, einfach zu kombinieren und sorgfältig verarbeitet.
+        </p>
+        <p>
+          Statt jeder kurzen Saisonidee zu folgen, achten wir auf Form,
+          Stoff und kleine Details. So entsteht eine Garderobe, in der die
+          einzelnen Stücke zusammenpassen und Platz für den eigenen Stil
+          lassen.
+        </p>
+        <a class="button button-outline" href="#service">
+          So arbeiten wir
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section material-section" id="materialien">
+      <div class="section-heading" data-reveal="up">
+        <div>
+          <p class="eyebrow">Mit Bedacht gewählt</p>
+          <h2>Material macht den Unterschied.</h2>
+        </div>
+        <p class="section-intro">
+          Das Gefühl eines Kleidungsstücks beginnt mit dem Stoff. Wir achten
+          auf angenehme Haptik, robuste Verarbeitung und verständliche Pflege.
+        </p>
+      </div>
+
+      <div class="material-grid">
+        <article class="material-card" data-reveal="up">
+          <span class="material-number">01</span>
+          <h3>Baumwolle</h3>
+          <p>
+            Weich und vertraut. Baumwolle eignet sich für Stücke, die oft
+            getragen und unkompliziert gepflegt werden sollen.
+          </p>
+          <a href="#fragen">Mehr dazu <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="material-card" data-reveal="up">
+          <span class="material-number">02</span>
+          <h3>Leinenmix</h3>
+          <p>
+            Eine luftige Textur mit natürlicher Bewegung. Kleine Falten
+            gehören dazu und geben dem Stoff seinen entspannten Charakter.
+          </p>
+          <a href="#fragen">Mehr dazu <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="material-card" data-reveal="up">
+          <span class="material-number">03</span>
+          <h3>Wolle</h3>
+          <p>
+            Wärmend und angenehm für kühlere Tage. Wir achten auf eine
+            ausgewogene Mischung aus Komfort, Struktur und Alltagstauglichkeit.
+          </p>
+          <a href="#fragen">Mehr dazu <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="care-note" data-reveal="up">
+        <div class="care-icon" aria-hidden="true">✳</div>
+        <div>
+          <h3>Länger tragen beginnt mit guter Pflege.</h3>
+          <p>
+            Wasche Kleidung nur, wenn es nötig ist, beachte das Pflegeetikett
+            und lasse empfindliche Stücke an der Luft trocknen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" aria-label="Gedanke zur Garderobe">
+      <div class="quote-inner" data-reveal="up">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+          Ein Lieblingsstück wird nicht durch einen Anlass besonders,
+          sondern durch die vielen Tage, an denen du es gern trägst.
+        </blockquote>
+        <p>Ein Gedanke aus dem Fadenhaus</p>
+      </div>
+    </section>
+
+    <section class="section service-section" id="service">
+      <div class="section-heading" data-reveal="up">
+        <div>
+          <p class="eyebrow">Gut begleitet</p>
+          <h2>Einfach auswählen. Gut ankommen.</h2>
+        </div>
+        <p class="section-intro">
+          Wenn du bei Größe, Pflege oder einer Bestellung unsicher bist,
+          findest du hier die wichtigsten Informationen.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card" data-reveal="up">
+          <span class="service-icon" aria-hidden="true">01</span>
+          <h3>Größe finden</h3>
+          <p>
+            Vergleiche die Maße aus der Produktbeschreibung mit einem
+            Kleidungsstück, das dir bereits gut passt. Bei Fragen hilft unser
+            Support weiter.
+          </p>
+          <a href="#kontakt">Größenfrage stellen <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="service-card" data-reveal="up">
+          <span class="service-icon" aria-hidden="true">02</span>
+          <h3>In Ruhe auswählen</h3>
+          <p>
+            Speichere interessante Stücke im Konto und lege deine Auswahl
+            später in den Warenkorb. Deine Favoriten bleiben dort erhalten,
+            wenn du dich anmeldest.
+          </p>
+          <button class="text-button" id="account-open-service" type="button">Konto öffnen <span aria-hidden="true">↗</span></button>
+        </article>
+
+        <article class="service-card" data-reveal="up">
+          <span class="service-icon" aria-hidden="true">03</span>
+          <h3>Persönliche Hilfe</h3>
+          <p>
+            Schreib uns, wenn etwas unklar ist. Teile bitte keine
+            Zahlungsdaten oder Passwörter in deiner Nachricht.
+          </p>
+          <a href="#kontakt">Nachricht schreiben <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="fragen">
+      <div class="faq-heading" data-reveal="left">
+        <p class="eyebrow">Häufige Fragen</p>
+        <h2>Gut zu wissen.</h2>
+        <p>
+          Hier findest du Antworten rund um Auswahl, Größen und Pflege.
+          Wenn deine Frage offen bleibt, schreib uns direkt.
+        </p>
+        <a class="text-link" href="#kontakt">Weitere Frage stellen <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="faq-list" data-reveal="right">
+        <details class="faq-item">
+          <summary>
+            <span>Wie finde ich die passende Größe?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Sieh dir zuerst die Maßangaben auf der Produktseite an. Miss
+              ein ähnliches Kleidungsstück flach aus und vergleiche die Werte.
+              Wenn du zwischen zwei Größen liegst, schreib uns — wir helfen
+              dir beim Vergleichen.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Wie pflege ich die Stücke am besten?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Das Pflegeetikett am Kleidungsstück ist immer maßgeblich.
+              Lüften reicht oft aus; Waschen bei niedriger Temperatur schont
+              Stoff und Form.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Kann ich ein Produkt im Warenkorb speichern?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Ja. Der Warenkorb bleibt auf diesem Gerät gespeichert. Mit
+              einem Konto können wir deine Auswahl außerdem deinem Login
+              zuordnen, sobald diese Funktion im Konto aktiviert ist.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Ist Fadenhaus ein echtes Ladengeschäft?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Diese Website ist ein gestaltetes Portfolio-Demoprojekt.
+              Produkttexte, Preise und Kontaktdaten sind Beispiele; hier
+              findet aktuell kein echter Verkauf statt.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Wie kann ich den Support erreichen?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>
+              Nutze das Nachrichtenformular weiter unten. In diesem
+              Demo-Projekt wird eine Nachricht erst nach dem Anschluss eines
+              echten Support-Dienstes zugestellt.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="newsletter-section" aria-labelledby="newsletter-title">
+      <div class="newsletter-copy" data-reveal="left">
+        <p class="eyebrow">Post aus dem Fadenhaus</p>
+        <h2 id="newsletter-title">Weniger Nachrichten. Mehr gute Ideen.</h2>
+        <p>
+          Neuigkeiten zur Auswahl, kleine Pflegehinweise und Gedanken zu
+          Kleidung, die gern getragen wird.
+        </p>
+      </div>
+
+      <form class="newsletter-form" id="newsletter-form" data-reveal="right">
+        <label for="newsletter-email">Deine E-Mail-Adresse</label>
+        <div class="newsletter-input-row">
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            placeholder="name@beispiel.de"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" aria-label="Für den Newsletter anmelden">Anmelden <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="newsletter-note">
+          Im Demo wird deine Adresse nicht versendet oder gespeichert.
+        </p>
+        <p class="form-feedback" id="newsletter-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section contact-section" id="kontakt">
+      <div class="contact-copy" data-reveal="left">
+        <p class="eyebrow">Wir sind da</p>
+        <h2>Eine Frage passt immer.</h2>
+        <p>
+          Du brauchst Hilfe bei einer Größe, suchst eine Pflegeempfehlung
+          oder möchtest etwas zum Projekt wissen? Schreib uns eine Nachricht.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="detail-label">Antwortzeit</span>
+            <span>Im Demo derzeit nicht verbunden</span>
+          </div>
+          <div class="contact-detail">
+            <span class="detail-label">Themen</span>
+            <span>Größe · Material · Bestellung · Sonstiges</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="support-form" id="support-form" data-reveal="right">
+        <div class="form-row">
+          <label for="support-name">
+            Dein Name
+            <input id="support-name" name="name" type="text" autocomplete="name" required>
+          </label>
+
+          <label for="support-email">
+            Deine E-Mail
+            <input id="support-email" name="email" type="email" autocomplete="email" required>
+          </label>
+        </div>
+
+        <label for="support-topic">
+          Worum geht es?
+          <select id="support-topic" name="topic" required>
+            <option value="">Bitte auswählen</option>
+            <option value="size">Größe und Passform</option>
+            <option value="material">Material und Pflege</option>
+            <option value="order">Bestellung</option>
+            <option value="other">Andere Frage</option>
+          </select>
+        </label>
+
+        <label for="support-message">
+          Deine Nachricht
+          <textarea
+            id="support-message"
+            name="message"
+            rows="5"
+            minlength="10"
+            maxlength="1200"
+            placeholder="Wobei können wir dir helfen?"
+            required
+          ></textarea>
+        </label>
+
+        <div class="support-form-footer">
+          <p>Bitte keine Passwörter oder Zahlungsdaten senden.</p>
+          <button class="button button-dark" type="submit">
+            Nachricht senden <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <p class="form-feedback" id="support-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#start">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span class="brand-name">Fadenhaus</span>
+        </a>
+        <p>
+          Kleidung, die Raum für den eigenen Alltag lässt.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Entdecken</h2>
+        <a href="#kollektion">Kollektion</a>
+        <a href="#atelier">Unser Gedanke</a>
+        <a href="#materialien">Materialien</a>
+        <a href="#fragen">Häufige Fragen</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Hilfe</h2>
+        <a href="#service">Größe und Pflege</a>
+        <a href="#kontakt">Support</a>
+        <button class="footer-account-link" id="account-open-footer" type="button">Mein Konto</button>
+        <button class="footer-cart-link" id="cart-open-footer" type="button">Warenkorb</button>
+      </div>
+
+      <div class="footer-column footer-note">
+        <h2>Projektinfo</h2>
+        <p>
+          Fadenhaus ist ein Portfolio-Demoprojekt. Die dargestellten Produkte,
+          Preise und Supportwege sind nicht für echte Bestellungen gedacht.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year">2026</span> Fadenhaus · Portfolio-Demoprojekt</p>
+      <a href="#start">Zurück nach oben ↑</a>
+    </div>
+  </footer>
+
+  <div
+    class="cart-backdrop"
+    id="cart-backdrop"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    class="cart-panel"
+    id="cart-panel"
+    aria-label="Warenkorb"
+    aria-hidden="true"
+  >
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Deine Auswahl</p>
+        <h2>Warenkorb</h2>
+      </div>
+      <button class="icon-button" id="cart-close" type="button" aria-label="Warenkorb schließen">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Dein Warenkorb ist noch leer.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Zwischensumme</span>
+        <strong id="cart-total">0 €</strong>
+      </div>
+      <p>
+        Portfolio-Demo: Es werden keine echten Bestellungen oder Zahlungen
+        verarbeitet.
+      </p>
+      <button class="button button-dark cart-checkout" type="button" disabled>
+        Im Demo nicht verfügbar
+      </button>
+    </div>
+  </aside>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close icon-button" id="dialog-close" type="button" aria-label="Produktdetails schließen">×</button>
+    <div class="dialog-layout">
+      <div class="dialog-image-wrap">
+        <img id="dialog-image" src="" alt="">
+      </div>
+      <div class="dialog-copy">
+        <p class="eyebrow" id="dialog-category">Kollektion</p>
+        <h2 id="dialog-title">Produktname</h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <p class="dialog-price" id="dialog-price"></p>
+        <p class="dialog-demo-note">
+          Beispielprodukt im Portfolio-Demoprojekt.
+        </p>
+        <button class="button button-dark" id="dialog-add" type="button">
+          In den Warenkorb legen <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <button class="dialog-close icon-button" id="account-close" type="button" aria-label="Konto schließen">×</button>
+
+    <div class="account-dialog-inner">
+      <p class="eyebrow">Dein Fadenhaus</p>
+      <h2 id="account-title">Willkommen zurück.</h2>
+      <p class="account-intro">
+        Melde dich an oder erstelle ein Konto, um deine Auswahl mit deinem
+        Login zu verbinden.
+      </p>
+
+      <div class="account-tabs" role="tablist" aria-label="Kontoaktion wählen">
+        <button
+          class="account-tab is-active"
+          id="login-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="login-panel"
+          data-account-tab="login"
+        >Anmelden</button>
+        <button
+          class="account-tab"
+          id="signup-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="signup-panel"
+          data-account-tab="signup"
+        >Konto erstellen</button>
+      </div>
+
+      <section class="account-panel" id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+        <form id="login-form">
+          <label for="login-email">
+            E-Mail-Adresse
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label for="login-password">
+            Passwort
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+            >
+          </label>
+
+          <button class="button button-dark account-submit" type="submit">
+            Anmelden
+          </button>
+          <p class="form-feedback" id="login-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section
+        class="account-panel"
+        id="signup-panel"
+        role="tabpanel"
+        aria-labelledby="signup-tab"
+        hidden
+      >
+        <form id="signup-form">
+          <label for="signup-name">
+            Dein Name
+            <input
+              id="signup-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              required
+            >
+          </label>
+
+          <label for="signup-email">
+            E-Mail-Adresse
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label for="signup-password">
+            Passwort
+            <input
+              id="signup-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+          </label>
+
+          <label class="checkbox-label" for="signup-terms">
+            <input id="signup-terms" name="terms" type="checkbox" required>
+            <span>Ich stimme den Demo-Nutzungsbedingungen zu.</span>
+          </label>
+
+          <button class="button button-dark account-submit" type="submit">
+            Konto erstellen
+          </button>
+          <p class="form-feedback" id="signup-feedback" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="account-panel account-user-panel" id="account-user-panel" hidden>
+        <p id="account-user-email"></p>
+        <p>Du bist angemeldet.</p>
+        <button class="button button-outline" id="logout-button" type="button">
+          Abmelden
+        </button>
+        <p class="form-feedback" id="account-feedback" aria-live="polite"></p>
+      </section>
+
+      <p class="account-privacy-note">
+        Die Registrierung nutzt Supabase Auth. Für die Aktivierung müssen
+        Projektadresse und öffentlicher Schlüssel in <code>script.js</code>
+        eingetragen werden.
+      </p>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript-message">
+      Für Warenkorb, Suche und Konto-Funktionen muss JavaScript aktiviert sein.
+    </p>
+  </noscript>
+</body>
+</html>
